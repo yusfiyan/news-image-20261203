@@ -966,6 +966,37 @@ function drawChess(px0: number, py0: number): void {
   rect(px0 + 42, py0 + 43, 12, 4, RED);
 }
 
+// Embassy with a flag and a cracked facade, Kyiv.
+function drawEmbassy(px0: number, py0: number): void {
+  rect(px0, py0, 96, 160, PANEL);
+  outline(px0, py0, 96, 160, INK, 2);
+  // flag pole + German flag (black, red, gold bars)
+  rect(px0 + 47, py0 + 18, 2, 20, INK);
+  rect(px0 + 49, py0 + 18, 18, 5, INK);
+  rect(px0 + 49, py0 + 23, 18, 5, RED);
+  rect(px0 + 49, py0 + 28, 18, 5, GOLD);
+  // pediment + columns + steps
+  fillPoly(
+    [
+      [px0 + 16, py0 + 52],
+      [px0 + 80, py0 + 52],
+      [px0 + 48, py0 + 38],
+    ],
+    INK,
+  );
+  rect(px0 + 16, py0 + 52, 64, 6, INK);
+  for (let i = 0; i < 4; i++) rect(px0 + 20 + i * 15, py0 + 58, 6, 52, INK);
+  rect(px0 + 14, py0 + 110, 68, 8, INK);
+  rect(px0 + 10, py0 + 118, 76, 6, INK);
+  // cracked facade: two jagged lines
+  line(px0 + 30, py0 + 60, px0 + 36, py0 + 78, RED);
+  line(px0 + 36, py0 + 78, px0 + 30, py0 + 96, RED);
+  line(px0 + 62, py0 + 62, px0 + 58, py0 + 84, RED);
+  line(px0 + 58, py0 + 84, px0 + 64, py0 + 100, RED);
+  // broken window
+  rect(px0 + 42, py0 + 66, 12, 10, RED);
+}
+
 // ---------------------------------------------------------------------------
 // Page layout (1024 x 1024)
 // ---------------------------------------------------------------------------
@@ -1018,9 +1049,15 @@ const STORIES: Story[] = [
   },
   {
     kicker: 'ATLANTIC • MAURITANIA',
-    headline: 'BOAT DISASTER OFF MAURITANIA',
-    deck: 'AT LEAST 50 DEAD, DOZENS MISSING',
+    headline: '224 DEAD OFF MAURITANIA',
+    deck: 'BOAT FROM SENEGAL CAPSIZES, 171 SURVIVE',
     art: drawBoat,
+  },
+  {
+    kicker: 'KYIV • UKRAINE',
+    headline: 'GERMAN EMBASSY HIT IN KYIV',
+    deck: 'DRONES KILL AT LEAST 19 IN UKRAINE',
+    art: drawEmbassy,
   },
   {
     kicker: 'WORLD CHESS',
@@ -1032,11 +1069,11 @@ const STORIES: Story[] = [
 
 function drawGrid(): void {
   const colX = [24, 520];
-  const rowY = [342, 530, 718];
+  const rowY = [340, 522, 704];
   STORIES.forEach((s, i) => {
     const cx = colX[i % 2];
     const cy = rowY[Math.floor(i / 2)];
-    outline(cx, cy, 480, 176, INK, 2);
+    outline(cx, cy, 480, 174, INK, 2);
     s.art(cx + 8, cy + 8);
     const tx = cx + 116;
     drawText(s.kicker, tx, cy + 10, 2, RED);
@@ -1045,29 +1082,17 @@ function drawGrid(): void {
     const dk = wrapText(s.deck, 2, 354);
     dk.forEach((ln, j) => drawText(ln, tx, cy + 117 + j * 18, 2, INK));
   });
-  // sixth cell: a plain "in brief" box so the grid stays balanced
-  const cx = colX[1];
-  const cy = rowY[2];
-  outline(cx, cy, 480, 176, INK, 2);
-  drawText('IN BRIEF', cx + 20, cy + 14, 2, RED);
-  const brief = wrapText(
-    'SIX STORIES, ONE DAY: A BLAST IN RIYADH, A VOTE IN WASHINGTON, A FAREWELL IN BEIJING, A TRAGEDY AT SEA, AND A DRAW ON THE CHESSBOARD.',
-    2,
-    440,
-  );
-  brief.forEach((ln, i) => drawText(ln, cx + 20, cy + 44 + i * 20, 2, INK));
-  rect(cx + 20, cy + 168, 440, 3, INK);
 }
 
 function drawAlsoToday(): void {
-  outline(24, 902, 976, 74, INK, 2);
+  outline(24, 886, 976, 108, INK, 2);
   const text =
-    "ALSO TODAY: GERMAN EMBASSY IN KYIV DAMAGED AS 24 KILLED IN RUSSIAN STRIKES • INDIA'S LOK SABHA PASSES DELIMITATION BILLS 363-166";
+    'IN BRIEF: UN: ISRAEL MAY HAVE COMMITTED WAR CRIMES IN LEBANON • INDIA: LOK SABHA PASSES DELIMITATION BILLS 363-166 • GERMANY PLEDGES 33M MORE ARMS FOR UKRAINE • RUBIO: UKRAINE WAR COULD SPREAD TO OTHER STATES • SCHUMER KEPT AS SENATE DEMOCRAT LEADER, 38-12';
   const lines = wrapText(text, 2, 936);
   lines.forEach((ln, i) => {
-    const y = 910 + i * 19;
-    if (ln.startsWith('ALSO TODAY:')) {
-      const pre = 'ALSO TODAY:';
+    const y = 894 + i * 19;
+    if (ln.startsWith('IN BRIEF:')) {
+      const pre = 'IN BRIEF:';
       drawText(pre, 44, y, 2, RED);
       drawText(ln.slice(pre.length), 44 + textWidth(pre, 2) + 16, y, 2, INK);
     } else {
@@ -1077,8 +1102,7 @@ function drawAlsoToday(): void {
 }
 
 function drawFooter(): void {
-  drawTextCentered('SIX STORIES FROM THURSDAY 3 DECEMBER 2026 •', 512, 984, 2, INK);
-  drawTextCentered('DRAWN ENTIRELY FROM CODE', 512, 1002, 2, INK);
+  drawTextCentered('THURSDAY 3 DECEMBER 2026 • DRAWN ENTIRELY FROM CODE', 512, 1002, 2, INK);
 }
 
 // ---------------------------------------------------------------------------
